@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contanos qué te interesa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e53e3e;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #f7fafc;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+        
+        .radio-label {
+            display: block;
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f7fafc;
+            font-weight: 600;
+            font-size: 14px;
+            color: #4a5568;
+        }
+        
+        .radio-option input[type="radio"]:checked + .radio-label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .radio-label:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f7fafc;
+        }
+        
+        .checkbox-group:hover {
+            border-color: #667eea;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        .success-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            color: #2d3748;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        
+        .success-message p {
+            color: #718096;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .helper-text {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+            }
+            
+            .radio-option {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="formSection">
+            <div class="header">
+                <span class="emoji">✨</span>
+                <h1>Contanos qué te interesa</h1>
+                <p class="subtitle">Completá este formulario para que podamos ofrecerte lo que más te sirve</p>
+            </div>
+            
+            <form id="interestForm">
+                <div class="form-group">
+                    <label>Nombre <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿De dónde sos? <span class="required">*</span></label>
+                    <select id="ubicacion" name="ubicacion" required>
+                        <option value="">Seleccioná tu ubicación</option>
+                        <option value="CABA">CABA</option>
+                        <option value="GBA">Gran Buenos Aires (GBA)</option>
+                        <option value="Interior">Interior del país</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Qué productos te interesan?</label>
+                    <textarea id="productos" name="productos" placeholder="Contanos qué productos te gustaría ver, ofertas que te interesan, etc."></textarea>
+                    <div class="helper-text">Escribí libremente lo que quieras</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Te interesa comprar por mayor / revender? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="mayorista_si" name="mayorista" value="Si" required>
+                            <label for="mayorista_si" class="radio-label">Sí ✅</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="mayorista_talvez" name="mayorista" value="Tal vez">
+                            <label for="mayorista_talvez" class="radio-label">Tal vez 🤔</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="mayorista_no" name="mayorista" value="No">
+                            <label for="mayorista_no" class="radio-label">No ❌</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="ofertas" name="ofertas">
+                        <label for="ofertas">Quiero recibir ofertas y novedades 🎁</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Instagram (opcional)</label>
+                    <input type="text" id="instagram" name="instagram" placeholder="@tuusuario">
+                </div>
+                
+                <div class="form-group">
+                    <label>Facebook (opcional)</label>
+                    <input type="text" id="facebook" name="facebook" placeholder="Tu perfil de Facebook">
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">
+                    Enviar
+                </button>
+            </form>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">🎉</div>
+            <h2>¡Gracias por completar!</h2>
+            <p>Ya tenemos tus datos. Te vamos a estar contactando pronto con novedades que te van a encantar.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Configurar Supabase (el usuario lo completa)
+        const SUPABASE_URL = 'TU_SUPABASE_URL';
+        const SUPABASE_KEY = 'TU_SUPABASE_KEY';
+        
+        let supabase = null;
+        
+        // Inicializar Supabase si las credenciales están configuradas
+        if (SUPABASE_URL !== 'TU_SUPABASE_URL' && SUPABASE_KEY !== 'TU_SUPABASE_KEY') {
+            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        }
+
+        document.getElementById('interestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!supabase) {
+                alert('Error: Formulario no configurado. Contactá al administrador.');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Enviando...';
+            
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                ubicacion: document.getElementById('ubicacion').value,
+                productos_interes: document.getElementById('productos').value || null,
+                interesa_mayorista: document.querySelector('input[name="mayorista"]:checked').value,
+                recibir_ofertas: document.getElementById('ofertas').checked,
+                instagram: document.getElementById('instagram').value || null,
+                facebook: document.getElementById('facebook').value || null
+            };
+            
+            try {
+                const { data, error } = await supabase
+                    .from('formulario_respuestas')
+                    .insert([formData]);
+                
+                if (error) {
+                    console.error('Error:', error);
+                    throw error;
+                }
+                
+                // Mostrar mensaje de éxito
+                document.getElementById('formSection').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                
+            } catch (error) {
+                alert('Hubo un error al enviar. Por favor intentá de nuevo o contactanos por WhatsApp.');
+                console.error('Error completo:', error);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Enviar';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respuestas del Formulario - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .filters {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4a5568;
+            text-transform: uppercase;
+        }
+        
+        .filter-group input,
+        .filter-group select {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th {
+            text-align: left;
+            padding: 12px;
+            background: #f7fafc;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+            font-size: 14px;
+        }
+        
+        tr:hover {
+            background: #f7fafc;
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge.si {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge.no {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge.talvez {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .badge.ofertas-si {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a0aec0;
+        }
+        
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: #4a5568;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 18px;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(102, 126, 234, 0.2);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .config-panel {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .config-panel h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        
+        .config-panel p {
+            color: #78350f;
+            line-height: 1.6;
+        }
+        
+        .actions-cell {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .icon-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: transparent;
+        }
+        
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .icon-btn.delete:hover {
+            background: #fed7d7;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #48bb78;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: bottom 0.3s;
+            z-index: 2000;
+            font-weight: 600;
+        }
+        
+        .toast.show {
+            bottom: 30px;
+        }
+        
+        .toast.error {
+            background: #f56565;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Respuestas del Formulario</h1>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-outline" onclick="location.reload()">🔄 Actualizar</button>
+                <button class="btn btn-primary" onclick="exportToCSV()">⬇️ Exportar CSV</button>
+            </div>
+        </div>
+
+        <div id="configPanel" class="config-panel" style="display: none;">
+            <h3>⚙️ Configuración requerida</h3>
+            <p>Para ver las respuestas, necesitás configurar las credenciales de Supabase en el código del archivo.</p>
+            <p>Abrí el archivo en un editor de texto y reemplazá <strong>TU_SUPABASE_URL</strong> y <strong>TU_SUPABASE_KEY</strong> con tus credenciales.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Respuestas</h3>
+                <div class="number" id="totalRespuestas">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Interesados en Mayorista</h3>
+                <div class="number" id="totalMayorista">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Quieren Ofertas</h3>
+                <div class="number" id="totalOfertas">0</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Buscar</label>
+                <input type="text" id="searchInput" placeholder="Nombre o email..." oninput="filterResponses()">
+            </div>
+            <div class="filter-group">
+                <label>Ubicación</label>
+                <select id="locationFilter" onchange="filterResponses()">
+                    <option value="">Todas</option>
+                    <option value="CABA">CABA</option>
+                    <option value="GBA">GBA</option>
+                    <option value="Interior">Interior</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Mayorista</label>
+                <select id="mayoristaFilter" onchange="filterResponses()">
+                    <option value="">Todos</option>
+                    <option value="Si">Sí</option>
+                    <option value="Tal vez">Tal vez</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <button class="btn btn-outline" onclick="clearFilters()" style="margin-top: 20px;">
+                🔄 Limpiar
+            </button>
+        </div>
+
+        <div id="loadingState" class="loading">
+            <div class="spinner"></div>
+            <div>Cargando respuestas...</div>
+        </div>
+
+        <div id="tableContainer" style="display: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Ubicación</th>
+                        <th>Productos Interés</th>
+                        <th>Mayorista</th>
+                        <th>Ofertas</th>
+                        <th>Redes</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="responsesBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon">📭</div>
+            <h3>No hay respuestas todavía</h3>
+            <p>Cuando alguien complete el formulario, aparecerá aquí</p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Configurar Supabase (reemplazar con tus credenciales)
+        const SUPABASE_URL = 'TU_SUPABASE_URL';
+        const SUPABASE_KEY = 'TU_SUPABASE_KEY';
+        
+        let supabase = null;
+        let responses = [];
+        
+        // Inicializar
+        if (SUPABASE_URL === 'TU_SUPABASE_URL' || SUPABASE_KEY === 'TU_SUPABASE_KEY') {
+            document.getElementById('configPanel').style.display = 'block';
+            document.getElementById('loadingState').style.display = 'none';
+        } else {
+            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            loadResponses();
+        }
+
+        async function loadResponses() {
+            if (!supabase) return;
+            
+            try {
+                const { data, error } = await supabase
+                    .from('formulario_respuestas')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+                
+                if (error) throw error;
+                
+                responses = data || [];
+                renderResponses();
+                updateStats();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('Error al cargar respuestas', true);
+                document.getElementById('loadingState').innerHTML = '<p style="color: #e53e3e;">Error al cargar. Verificá las credenciales.</p>';
+            }
+        }
+
+        function renderResponses() {
+            const tbody = document.getElementById('responsesBody');
+            const table = document.getElementById('tableContainer');
+            const emptyState = document.getElementById('emptyState');
+            const loadingState = document.getElementById('loadingState');
+            
+            loadingState.style.display = 'none';
+            
+            if (responses.length === 0) {
+                table.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            table.style.display = 'block';
+            emptyState.style.display = 'none';
+            
+            const filteredResponses = getFilteredResponses();
+            
+            if (filteredResponses.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: #a0aec0;">No se encontraron resultados</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = filteredResponses.map(response => {
+                const fecha = new Date(response.created_at).toLocaleString('es-AR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let mayoristaBadge = '';
+                if (response.interesa_mayorista === 'Si') {
+                    mayoristaBadge = '<span class="badge si">✅ Sí</span>';
+                } else if (response.interesa_mayorista === 'Tal vez') {
+                    mayoristaBadge = '<span class="badge talvez">🤔 Tal vez</span>';
+                } else {
+                    mayoristaBadge = '<span class="badge no">❌ No</span>';
+                }
+                
+                const ofertasBadge = response.recibir_ofertas 
+                    ? '<span class="badge ofertas-si">🎁 Sí</span>'
+                    : '-';
+                
+                let redes = [];
+                if (response.instagram) redes.push(`📷 ${response.instagram}`);
+                if (response.facebook) redes.push(`👤 ${response.facebook}`);
+                const redesText = redes.length > 0 ? redes.join('<br>') : '-';
+                
+                return `
+                    <tr>
+                        <td style="white-space: nowrap;">${fecha}</td>
+                        <td><strong>${response.nombre}</strong></td>
+                        <td>${response.email}</td>
+                        <td>${response.ubicacion}</td>
+                        <td style="max-width: 200px;">${response.productos_interes || '-'}</td>
+                        <td>${mayoristaBadge}</td>
+                        <td>${ofertasBadge}</td>
+                        <td style="font-size: 12px;">${redesText}</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="icon-btn delete" onclick="deleteResponse('${response.id}')" title="Eliminar">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function getFilteredResponses() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const locationFilter = document.getElementById('locationFilter').value;
+            const mayoristaFilter = document.getElementById('mayoristaFilter').value;
+            
+            return responses.filter(response => {
+                const matchesSearch = !searchTerm ||
+                    response.nombre.toLowerCase().includes(searchTerm) ||
+                    response.email.toLowerCase().includes(searchTerm);
+                
+                const matchesLocation = !locationFilter || response.ubicacion === locationFilter;
+                const matchesMayorista = !mayoristaFilter || response.interesa_mayorista === mayoristaFilter;
+                
+                return matchesSearch && matchesLocation && matchesMayorista;
+            });
+        }
+
+        function filterResponses() {
+            renderResponses();
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('mayoristaFilter').value = '';
+            renderResponses();
+        }
+
+        function updateStats() {
+            document.getElementById('totalRespuestas').textContent = responses.length;
+            
+            const mayoristas = responses.filter(r => r.interesa_mayorista === 'Si' || r.interesa_mayorista === 'Tal vez').length;
+            document.getElementById('totalMayorista').textContent = mayoristas;
+            
+            const ofertas = responses.filter(r => r.recibir_ofertas === true).length;
+            document.getElementById('totalOfertas').textContent = ofertas;
+        }
+
+        async function deleteResponse(id) {
+            if (!confirm('¿Seguro que querés eliminar esta respuesta?')) return;
+            
+            try {
+                const { error } = await supabase
+                    .from('formulario_respuestas')
+                    .delete()
+                    .eq('id', id);
+                
+                if (error) throw error;
+                
+                await loadResponses();
+                showToast('Respuesta eliminada');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('Error al eliminar', true);
+            }
+        }
+
+        function exportToCSV() {
+            if (responses.length === 0) {
+                showToast('No hay respuestas para exportar', true);
+                return;
+            }
+            
+            const headers = ['Fecha', 'Nombre', 'Email', 'Ubicación', 'Productos Interés', 'Mayorista', 'Ofertas', 'Instagram', 'Facebook'];
+            
+            const rows = responses.map(r => [
+                new Date(r.created_at).toLocaleString('es-AR'),
+                r.nombre,
+                r.email,
+                r.ubicacion,
+                r.productos_interes || '',
+                r.interesa_mayorista,
+                r.recibir_ofertas ? 'Sí' : 'No',
+                r.instagram || '',
+                r.facebook || ''
+            ]);
+            
+            let csv = headers.join(',') + '\n';
+            rows.forEach(row => {
+                csv += row.map(cell => `"${cell}"`).join(',') + '\n';
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `respuestas-formulario-${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('CSV exportado correctamente');
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show' + (isError ? ' error' : '');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>
